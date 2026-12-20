@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#1e1b18" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Step 1: three concentric circles. -->
+  <!-- Step 2: spaced 2px apart, thinnest stroke on outer. -->
+  <!-- Step 3: concentric, not filled — keeps it lightweight. -->
+  <circle cx="12" cy="12" r="7" stroke-width="1"/><circle cx="12" cy="12" r="9" stroke-width="1"/><circle cx="12" cy="12" r="11"/>
+</svg>

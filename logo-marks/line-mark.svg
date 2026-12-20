@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#1e1b18" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Step 1: three parallel diagonal lines. -->
+  <!-- Step 2: equal 2px spacing, same length. -->
+  <!-- Step 3: evokes construction/site plans. -->
+  <path d="M4 4l8 8M4 8l8 8M4 12l8 8"/>
+</svg>

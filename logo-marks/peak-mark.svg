@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#1e1b18" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Step 1: mountain peak, centered. -->
+  <!-- Step 2: small sun circle behind the peak. -->
+  <!-- Step 3: base line at bottom. -->
+  <path d="M4 16l4-8 4 8M12 4l4 8-4 8M20 16l-4 8"/><circle cx="12" cy="8" r="2"/><path d="M4 20h16"/>
+</svg>

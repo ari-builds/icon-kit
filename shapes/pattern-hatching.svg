@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="#c2b59a" opacity="0.5">
+  <!-- Pattern — diagonal hatching tile, repeats seamlessly -->
+  <path d="M0 0l100 100M-50 0l100 100M50 0l100 100M-50 100l100 100M50 100l100 100"/>
+</svg>

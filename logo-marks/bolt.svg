@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#1e1b18" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Step 1: zig-zag lightning path from top-left to bottom-right. -->
+  <!-- Step 2: vertical center spine for balance. -->
+  <!-- Step 3: sharp 60&deg; corners, no rounding on the mark itself. -->
+  <path d="M8 8l4 8 4-8M12 4l0 16M4 12h16"/>
+</svg>
