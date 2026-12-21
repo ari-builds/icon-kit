@@ -1,4 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#1e1b18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  <!-- Frame — logo cloud: measured divider/blob/pattern shape for decorative use; no emoji, no bitmap. -->
-  <path d="M6 14c-1 0-2-1-2-2s1-2 2-2 2 1 2 2-1 2-2 2ZM12 14c-1 0-2-1-2-2s1-2 2-2 2 1 2 2-1 2-2 2ZM18 14c-1 0-2-1-2-2s1-2 2-2 2 1 2 2-1 2-2 2Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 80" fill="none" stroke="#1e1b18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Logo cloud strip: four placeholder partner chips (mark + wordmark bar) at 80px pitch. -->
+  <rect x="10" y="22" width="64" height="36" rx="18"/>
+  <circle cx="32" cy="40" r="6"/>
+  <path d="M48 34h14M48 44h10"/>
+  <rect x="88" y="22" width="64" height="36" rx="18"/>
+  <path d="M101 40l7-8 7 8-7 8Z"/>
+  <path d="M124 34h14M124 44h10"/>
+  <rect x="166" y="22" width="64" height="36" rx="18"/>
+  <path d="M179 46V34l8 6 8-6v12"/>
+  <path d="M203 34h14M203 44h10"/>
+  <rect x="244" y="22" width="64" height="36" rx="18"/>
+  <circle cx="266" cy="40" r="6"/><circle cx="266" cy="40" r="2"/>
+  <path d="M280 34h14M280 44h10"/>
 </svg>

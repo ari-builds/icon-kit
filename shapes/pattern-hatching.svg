@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="#c2b59a" opacity="0.5">
-  <!-- Pattern — diagonal hatching tile, repeats seamlessly -->
-  <path d="M0 0l100 100M-50 0l100 100M50 0l100 100M-50 100l100 100M50 100l100 100"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#c2b59a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Diagonal hatch tile: parallel 45deg lines every 20px (14.1px perpendicular spacing), strokes only, seamless on repeat. -->
+  <path d="M-100 100L0 0M-80 100L20 0M-60 100L40 0M-40 100L60 0M-20 100L80 0M0 100L100 0M20 100L120 0M40 100L140 0M60 100L160 0M80 100L180 0M100 100L200 0"/>
 </svg>

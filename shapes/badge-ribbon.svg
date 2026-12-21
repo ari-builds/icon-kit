@@ -1,4 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#1e1b18" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  <!-- Badge — ribbon: measured divider/blob/pattern shape for decorative use; no emoji, no bitmap. -->
-  <rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 14h10"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#1e1b18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Ribbon badge: 5.5px medallion with two swallow-tail ribbon legs. -->
+  <circle cx="12" cy="9.5" r="5.5"/>
+  <path d="M9 14.2 7 21.5l5-2.6 5 2.6-2-7.3"/>
+  <path d="M9.8 9.5l1.6 1.6 2.8-3"/>
 </svg>

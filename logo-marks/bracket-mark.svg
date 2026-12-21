@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#1e1b18" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-  <!-- Step 1: two large brackets facing each other. -->
-  <!-- Step 2: brackets flank a central gap for wordmark. -->
-  <!-- Step 3: stroke 2px, square terminals (butt caps implied). -->
-  <path d="M6 4l-2 4 2 4M18 4l2 4-2 4M6 20l-2-4 2-4M18 20l2-4-2-4"/>
+  <!-- Step 1: square brackets, 1.5px optical gap top and bottom. -->
+  <path d="M8 4H4v16h4M16 4h4v16h-4"/>
+  <!-- Step 2: centre diamond (4:5 ratio) between the brackets. -->
+  <path d="M12 8l3 4-3 4-3-4Z"/>
 </svg>

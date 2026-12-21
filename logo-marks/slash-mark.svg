@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#1e1b18" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-  <!-- Step 1: circle container. -->
-  <!-- Step 2: diagonal slash from top-left to bottom-right. -->
-  <!-- Step 3: slash crosses center, extends beyond circle edges. -->
-  <circle cx="12" cy="12" r="9"/><path d="M4 4l16 16"/>
+  <!-- Step 1: ring, r=9. -->
+  <circle cx="12" cy="12" r="9"/>
+  <!-- Step 2: 45deg slash clipped 0.8px inside the ring. -->
+  <path d="M5.6 5.6l12.8 12.8"/>
 </svg>

@@ -1,4 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 160" fill="#e7e2d8" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  <!-- Divider — scallop: measured divider/blob/pattern shape for decorative use; no emoji, no bitmap. -->
-  <path d="M0 160 L800 160 L800 80 L640 160 L480 80 L320 160 L160 80 L0 160 Z"/>
+  <!-- Scallop divider: 8 semicircular scallops, 100px each, built from quadratic arcs. -->
+  <path d="M0 160V90Q50 20 100 90T200 90T300 90T400 90T500 90T600 90T700 90T800 90V160Z"/>
 </svg>

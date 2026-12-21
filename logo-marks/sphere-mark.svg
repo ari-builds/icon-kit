@@ -1,6 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#1e1b18" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-  <!-- Step 1: outer circle 18px diameter. -->
-  <!-- Step 2: meridian ellipse suggesting volume. -->
-  <!-- Step 3: small highlight dot off-center. -->
-  <circle cx="12" cy="12" r="9"/><path d="M12 3c5 0 5 9 0 9s-5-9 0-9Z"/><circle cx="9" cy="9" r="1" fill="#1e1b18" stroke="none"/>
+  <!-- Step 1: outer sphere, r=9. -->
+  <circle cx="12" cy="12" r="9"/>
+  <!-- Step 2: meridian ellipse, rx=4 ry=9. -->
+  <ellipse cx="12" cy="12" rx="4" ry="9"/>
+  <!-- Step 3: equator. -->
+  <path d="M3 12h18"/>
 </svg>

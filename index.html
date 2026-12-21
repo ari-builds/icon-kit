@@ -1,8 +1,9 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Icon Kit — original SVG icon library</title>
+<title>Icon Kit - original SVG icon library</title>
 <link rel="icon" href="icons/shield.svg">
 <style>
   *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1e1b18;background:#faf7f2}
@@ -12,8 +13,9 @@
   nav{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
   a.nav{font-size:13px;padding:4px 10px;border:1px solid #d8d0c2;border-radius:999px;color:#434038;text-decoration:none;background:#fff}
   a.nav:hover{border-color:#9c7622;color:#9c7622}
+  a{color:#8a6518}
   .wrap{max-width:1200px;margin:0 auto;padding:20px 16px}
-  .stat{display:flex;gap:24px;margin-bottom:18px;font-size:13px;color:#6a6d67}
+  .stat{display:flex;gap:12px 24px;margin-bottom:18px;font-size:13px;color:#6a6d67;flex-wrap:wrap}
   .stat b{color:#1e1b18;font-size:16px}
   .toolbar{display:flex;gap:8px;align-items:center;margin-bottom:16px;flex-wrap:wrap}
   input#q{flex:1 1 200px;min-width:140px;padding:8px 12px;border:1px solid #d8d0c2;border-radius:8px;background:#fff;font-size:13px}
@@ -26,36 +28,58 @@
   .snippet{margin-top:6px;font-size:11px;color:#6a6d67;background:#f5f2ea;border-radius:6px;padding:6px 8px;width:100%;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   section{margin-bottom:40px}
   h2{font-size:17px;margin:0 0 10px;border-bottom:2px solid #1e1b18;padding-bottom:6px;letter-spacing:-0.01em}
-  h3{font-size:14px;margin:22px 0 8px;color:#434038}
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin-top:12px}
+  .card{border:1px solid #e7e2d8;border-radius:10px;padding:16px 12px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;text-align:center;min-width:0}
+  .card .mark{width:88px;height:88px;display:block}
+  .card .shape{width:180px;height:90px;max-width:100%;object-fit:contain;display:block}
+  .card .anim{width:120px;height:120px;display:flex;align-items:center;justify-content:center;border:1px solid #e7e2d8;border-radius:10px;background:#faf7f2;overflow:hidden}
+  .card .name{font-size:12px;color:#1e1b18;font-weight:600;line-height:1.3;word-break:break-word}
+  .card .timing{font-size:11px;color:#6a6d67;line-height:1.35}
+  .card .file{font-size:10px;color:#9c7622;text-decoration:none;word-break:break-all}
+  .card .file:hover{text-decoration:underline}
   .row{display:flex;gap:14px;margin:10px 0;flex-wrap:wrap}
-  .panel{border:1px solid #e7e2d8;border-radius:10px;padding:16px;background:#fff;min-width:240px}
-  .panel svg{width:48px;height:48px;display:block;margin-bottom:10px}
-  .anim{width:140px;height:140px;display:flex;align-items:center;justify-content:center;border:1px solid #e7e2d8;border-radius:10px;background:#fff}
-  .anim svg{width:56px;height:56px}
-  .preview{width:100%;max-width:700px;margin:0 auto}
-  .preview svg{width:120px;height:120px}
+  .panel{border:1px solid #e7e2d8;border-radius:10px;padding:16px;background:#fff;display:flex;flex-direction:column;align-items:center;gap:8px;min-width:150px}
+  .panel svg{width:48px;height:48px;display:block}
   .code{font-size:11px;color:#6a6d67;background:#f5f2ea;border-radius:6px;padding:8px;margin-top:6px;width:100%;overflow:auto;white-space:pre-wrap;word-break:break-all}
-  .copy{font-size:11px;color:#9c7622;margin-top:4px;cursor:pointer}
-  .copy:active{color:#1e1b18}
-  .caveat{font-size:12px;color:#8a7a5a;background:#fdf6e7;border:1px dashed #c2b59a;border-radius:8px;padding:10px 14px;margin-top:8px}
-  @media (max-width:480px){.wrap{padding:10px 12px}.item img{width:32px;height:32px}}
-</style>
-<style>
+  .caveat{font-size:12px;color:#8a7a5a;background:#fdf6e7;border:1px dashed #c2b59a;border-radius:8px;padding:10px 14px;margin-top:12px}
+  table.ref{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}
+  table.ref th,table.ref td{text-align:left;border-bottom:1px solid #e7e2d8;padding:6px 8px;vertical-align:top}
+  .rip{position:relative;display:inline-flex;align-items:center;justify-content:center}.rip i{position:absolute;width:36px;height:36px;border:2px solid #9c7622;border-radius:50%;animation:ik-ripple 1.5s ease-out infinite}.rip i:nth-child(2){animation-delay:.2s}.rip i:nth-child(3){animation-delay:.4s}.pressbtn{border:1px solid #d8d0c2;border-radius:10px;background:#fff;padding:12px;cursor:pointer}.pressbtn:active svg{animation:ik-press 0.1s ease-in forwards}.togglewrap{cursor:pointer}.togglewrap input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip-path:inset(50%)}.togglewrap svg circle{transition:transform 0.3s ease-out}.togglewrap input:checked + svg circle{transform:translateX(6px)}
+  
 @keyframes ik-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes ik-spinrev{from{transform:rotate(0deg)}to{transform:rotate(180deg)}}
 @keyframes ik-pulse{0%,100%{opacity:1}50%{opacity:0.4}}
-@keyframes ik-check{to{stroke-dashoffset:0}}
+@keyframes ik-draw{from{stroke-dashoffset:30px}to{stroke-dashoffset:0px}}
+@keyframes ik-drawc{from{stroke-dashoffset:57px}to{stroke-dashoffset:0px}}
 @keyframes ik-bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes ik-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes ik-flip{0%{transform:rotateY(0deg)}50%{transform:rotateY(180deg)}100%{transform:rotateY(360deg)}}
+@keyframes ik-glow{0%,100%{filter:drop-shadow(0 0 6px rgba(158,118,34,.55))}50%{filter:drop-shadow(0 0 14px rgba(158,118,34,.9))}}
+@keyframes ik-beat{0%,100%{transform:scale(1)}25%{transform:scale(1.12)}50%{transform:scale(1)}75%{transform:scale(1.08)}}
+@keyframes ik-ripple{0%{transform:scale(0.6);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+@keyframes ik-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes ik-wiggle{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+@keyframes ik-press{0%{transform:scale(1)}100%{transform:scale(0.92)}}
+
+  @media (max-width:480px){.wrap{padding:10px 12px}.item img{width:32px;height:32px}.cards{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
 </style>
+</head>
+<body>
+<header>
+  <h1>Icon Kit - original SVG icon library</h1>
+  <p class="sub">149 icons, 22 logo-mark recipes, 30 divider/blob/pattern shapes, 15 animated patterns. Drawn from measured rules; no emoji, no icon fonts.</p>
+  <nav><a class="nav" href="#icons">Icons</a><a class="nav" href="#sprite">Sprite</a><a class="nav" href="#logo-marks">Logo marks</a><a class="nav" href="#shapes">Shapes</a><a class="nav" href="#animated">Animated</a><a class="nav" href="#reference">Measured rules</a><a class="nav" href="icon-kit-sprite.svg">Sprite file</a><a class="nav" href="icon-list.json">icon-list.json</a></nav>
+</header>
+<div class="wrap">
+<div class="stat"><span><b>149</b> icons</span><span><b>24x24</b> grid</span><span><b>stroke 2</b></span><span><b>round</b> caps and joins</span><span><b>currentColor</b></span><span><b>22</b> logo marks</span><span><b>30</b> shapes</span><span><b>15</b> animated patterns</span></div>
 
-<div class="stat"><b>149</b> original SVG icons &bull; 24&times;24 grid &bull; stroke 2 &bull; round caps/joins &bull; currentColor &bull; no emoji, no icon fonts &bull; sprite + individual files</div>
-
-<section>
+<section id="icons">
   <h2>Icon gallery (individual SVG files)</h2>
-  <div class="toolbar"><input id="q" type="search" placeholder="Filter icons&hellip;"></div>
+  <div class="toolbar"><input id="q" type="search" placeholder="Filter icons..." aria-label="Filter icons"></div>
   <div class="grid" id="grid"></div>
 </section>
 
-<section>
+<section id="sprite">
   <h2>Sprite usage</h2>
   <p>Load once, reference anywhere: <code>&lt;svg class="icon"&gt;&lt;use href="icon-kit-sprite.svg#ik-arrow-up" /&gt;&lt;/svg&gt;</code></p>
   <div class="row">
@@ -70,54 +94,52 @@
 &lt;/svg&gt;</div>
 </section>
 
-<section>
-  <h2>Logo-mark constructions</h2>
-  <p>Editable SVG recipes in <code>logo-marks/</code> &mdash; monogram, shield, house, bolt, crest and more. Each is drawn from the 24px grid rules, never traced from a brand.</p>
-  <div class="row">
-    <div class="panel preview"><svg viewBox="0 0 24 24" width="96" height="96" fill="none" stroke="#1e1b18" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c4 0 7 4 7 8v4l-7 6-7-6v-4c0-4 3-8 7-8Z"/><path d="M9 14l3 3 7-7"/></svg></div><div class="name">Shield monogram mark &rarr; logo-marks/shield-monogram.svg</div></div>
-    <div class="panel preview"><svg viewBox="0 0 24 24" width="96" height="96" fill="none" stroke="#1e1b18" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10v10h14V10M5 10l7-3 7 3"/><path d="M12 4l2 6"/></svg></div><div class="name">House mark &rarr; logo-marks/house.svg</div></div>
-    <div class="panel preview"><svg viewBox="0 0 24 24" width="96" height="96" fill="none" stroke="#1e1b18" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8l4 8 4-8M12 4l0 16M4 12h16"/></svg></div><div class="name">Bolt mark &rarr; logo-marks/bolt.svg</div></div>
-    <div class="panel preview"><svg viewBox="0 0 24 24" width="96" height="96" fill="none" stroke="#1e1b18" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16a4 4 0 1 1 8 0c0 2-2 4-4 4s-4-2-4-4Z"/><path d="M12 8l0 6M10 6l4-4"/></svg></div><div class="name">Leaf badge &rarr; logo-marks/leaf-badge.svg</div></div>
+<section id="logo-marks">
+  <h2>Logo-mark constructions (22 editable SVG recipes)</h2>
+  <p>Each file in <code>logo-marks/</code> is a self-contained construction with commented steps: monogram, shield, house, bolt, crest, hex, knot, spiral and more. Drawn on the 24px grid from the technique catalogue; never traced from a brand.</p>
+  <div class="cards">
+    <div class="card"><img class="mark" src="logo-marks/arch-mark.svg" alt="arch-mark mark" width="88" height="88" loading="lazy"><div class="name">arch-mark</div><a class="file" href="logo-marks/arch-mark.svg">logo-marks/arch-mark.svg</a></div><div class="card"><img class="mark" src="logo-marks/bolt.svg" alt="bolt mark" width="88" height="88" loading="lazy"><div class="name">bolt</div><a class="file" href="logo-marks/bolt.svg">logo-marks/bolt.svg</a></div><div class="card"><img class="mark" src="logo-marks/bracket-mark.svg" alt="bracket-mark mark" width="88" height="88" loading="lazy"><div class="name">bracket-mark</div><a class="file" href="logo-marks/bracket-mark.svg">logo-marks/bracket-mark.svg</a></div><div class="card"><img class="mark" src="logo-marks/cog-mark.svg" alt="cog-mark mark" width="88" height="88" loading="lazy"><div class="name">cog-mark</div><a class="file" href="logo-marks/cog-mark.svg">logo-marks/cog-mark.svg</a></div><div class="card"><img class="mark" src="logo-marks/crest.svg" alt="crest mark" width="88" height="88" loading="lazy"><div class="name">crest</div><a class="file" href="logo-marks/crest.svg">logo-marks/crest.svg</a></div><div class="card"><img class="mark" src="logo-marks/cube-mark.svg" alt="cube-mark mark" width="88" height="88" loading="lazy"><div class="name">cube-mark</div><a class="file" href="logo-marks/cube-mark.svg">logo-marks/cube-mark.svg</a></div><div class="card"><img class="mark" src="logo-marks/diamond-mark.svg" alt="diamond-mark mark" width="88" height="88" loading="lazy"><div class="name">diamond-mark</div><a class="file" href="logo-marks/diamond-mark.svg">logo-marks/diamond-mark.svg</a></div><div class="card"><img class="mark" src="logo-marks/dot-mark.svg" alt="dot-mark mark" width="88" height="88" loading="lazy"><div class="name">dot-mark</div><a class="file" href="logo-marks/dot-mark.svg">logo-marks/dot-mark.svg</a></div><div class="card"><img class="mark" src="logo-marks/hard-hat.svg" alt="hard-hat mark" width="88" height="88" loading="lazy"><div class="name">hard-hat</div><a class="file" href="logo-marks/hard-hat.svg">logo-marks/hard-hat.svg</a></div><div class="card"><img class="mark" src="logo-marks/hex-mark.svg" alt="hex-mark mark" width="88" height="88" loading="lazy"><div class="name">hex-mark</div><a class="file" href="logo-marks/hex-mark.svg">logo-marks/hex-mark.svg</a></div><div class="card"><img class="mark" src="logo-marks/house.svg" alt="house mark" width="88" height="88" loading="lazy"><div class="name">house</div><a class="file" href="logo-marks/house.svg">logo-marks/house.svg</a></div><div class="card"><img class="mark" src="logo-marks/knot-mark.svg" alt="knot-mark mark" width="88" height="88" loading="lazy"><div class="name">knot-mark</div><a class="file" href="logo-marks/knot-mark.svg">logo-marks/knot-mark.svg</a></div><div class="card"><img class="mark" src="logo-marks/leaf-badge.svg" alt="leaf-badge mark" width="88" height="88" loading="lazy"><div class="name">leaf-badge</div><a class="file" href="logo-marks/leaf-badge.svg">logo-marks/leaf-badge.svg</a></div><div class="card"><img class="mark" src="logo-marks/line-mark.svg" alt="line-mark mark" width="88" height="88" loading="lazy"><div class="name">line-mark</div><a class="file" href="logo-marks/line-mark.svg">logo-marks/line-mark.svg</a></div><div class="card"><img class="mark" src="logo-marks/peak-mark.svg" alt="peak-mark mark" width="88" height="88" loading="lazy"><div class="name">peak-mark</div><a class="file" href="logo-marks/peak-mark.svg">logo-marks/peak-mark.svg</a></div><div class="card"><img class="mark" src="logo-marks/plus-mark.svg" alt="plus-mark mark" width="88" height="88" loading="lazy"><div class="name">plus-mark</div><a class="file" href="logo-marks/plus-mark.svg">logo-marks/plus-mark.svg</a></div><div class="card"><img class="mark" src="logo-marks/shield-monogram.svg" alt="shield-monogram mark" width="88" height="88" loading="lazy"><div class="name">shield-monogram</div><a class="file" href="logo-marks/shield-monogram.svg">logo-marks/shield-monogram.svg</a></div><div class="card"><img class="mark" src="logo-marks/slash-mark.svg" alt="slash-mark mark" width="88" height="88" loading="lazy"><div class="name">slash-mark</div><a class="file" href="logo-marks/slash-mark.svg">logo-marks/slash-mark.svg</a></div><div class="card"><img class="mark" src="logo-marks/sphere-mark.svg" alt="sphere-mark mark" width="88" height="88" loading="lazy"><div class="name">sphere-mark</div><a class="file" href="logo-marks/sphere-mark.svg">logo-marks/sphere-mark.svg</a></div><div class="card"><img class="mark" src="logo-marks/spiral-mark.svg" alt="spiral-mark mark" width="88" height="88" loading="lazy"><div class="name">spiral-mark</div><a class="file" href="logo-marks/spiral-mark.svg">logo-marks/spiral-mark.svg</a></div><div class="card"><img class="mark" src="logo-marks/star-mark.svg" alt="star-mark mark" width="88" height="88" loading="lazy"><div class="name">star-mark</div><a class="file" href="logo-marks/star-mark.svg">logo-marks/star-mark.svg</a></div><div class="card"><img class="mark" src="logo-marks/wave-mark.svg" alt="wave-mark mark" width="88" height="88" loading="lazy"><div class="name">wave-mark</div><a class="file" href="logo-marks/wave-mark.svg">logo-marks/wave-mark.svg</a></div>
   </div>
 </section>
 
-<section>
-  <h2>Dividers, blobs &amp; patterns</h2>
-  <p>Decorative SVG shapes in <code>shapes/</code> &mdash; wave, notch, diagonal clip-path, scallop, zigzag dividers; organic and gradient-mesh blobs; dot/grid/line pattern tiles.</p>
-  <div class="row">
-    <div class="panel preview"><svg viewBox="0 0 800 160" width="400" height="80" fill="none" stroke="#c2b59a" stroke-width="4"><path d="M0 80 Q200 0 400 80 T800 80"/></svg></div><div class="name">Wave divider &rarr; shapes/wave-divider.svg</div></div>
-    <div class="panel preview"><svg viewBox="0 0 800 160" width="400" height="80" fill="#e7e2d8"><path d="M0 160 L800 160 L800 80 L600 160 L400 80 L200 160 L0 160 Z"/></svg></div><div class="name">Scallop divider &rarr; shapes/scallop-divider.svg</div></div>
-    <div class="panel preview"><svg viewBox="0 0 400 400" width="160" height="160" fill="none" stroke="#d8d0c2" stroke-width="3"><circle cx="200" cy="200" r="90" opacity="0.5"/><circle cx="200" cy="200" r="130" opacity="0.3"/><circle cx="200" cy="200" r="170" opacity="0.15"/></svg></div><div class="name">Glow blob &rarr; shapes/glow-blob.svg</div></div>
-    <div class="panel preview"><svg viewBox="0 0 200 200" width="120" height="120" fill="#c2b59a" opacity="0.6"><circle cx="60" cy="60" r="4"/><circle cx="140" cy="60" r="4"/><circle cx="60" cy="140" r="4"/><circle cx="140" cy="140" r="4"/></svg></div><div class="name">Dot pattern tile &rarr; shapes/dot-pattern.svg</div></div>
+<section id="shapes">
+  <h2>Dividers, blobs and patterns (30 SVG shapes)</h2>
+  <p>Decorative shapes in <code>shapes/</code>: wave, notch, diagonal, scallop and zigzag dividers; organic, gradient-mesh and liquid blobs; dot, grid, line, hatch, crosshatch and noise pattern tiles; badges, frames and step markers.</p>
+  <div class="cards">
+    <div class="card"><img class="shape" src="shapes/avatar-frame.svg" alt="avatar-frame shape" width="180" height="90" loading="lazy"><div class="name">avatar-frame</div><a class="file" href="shapes/avatar-frame.svg">shapes/avatar-frame.svg</a></div><div class="card"><img class="shape" src="shapes/badge-ribbon.svg" alt="badge-ribbon shape" width="180" height="90" loading="lazy"><div class="name">badge-ribbon</div><a class="file" href="shapes/badge-ribbon.svg">shapes/badge-ribbon.svg</a></div><div class="card"><img class="shape" src="shapes/crosshatch-pattern.svg" alt="crosshatch-pattern shape" width="180" height="90" loading="lazy"><div class="name">crosshatch-pattern</div><a class="file" href="shapes/crosshatch-pattern.svg">shapes/crosshatch-pattern.svg</a></div><div class="card"><img class="shape" src="shapes/dash-divider.svg" alt="dash-divider shape" width="180" height="90" loading="lazy"><div class="name">dash-divider</div><a class="file" href="shapes/dash-divider.svg">shapes/dash-divider.svg</a></div><div class="card"><img class="shape" src="shapes/diagonal-divider.svg" alt="diagonal-divider shape" width="180" height="90" loading="lazy"><div class="name">diagonal-divider</div><a class="file" href="shapes/diagonal-divider.svg">shapes/diagonal-divider.svg</a></div><div class="card"><img class="shape" src="shapes/divider-hash.svg" alt="divider-hash shape" width="180" height="90" loading="lazy"><div class="name">divider-hash</div><a class="file" href="shapes/divider-hash.svg">shapes/divider-hash.svg</a></div><div class="card"><img class="shape" src="shapes/divider-ribbon.svg" alt="divider-ribbon shape" width="180" height="90" loading="lazy"><div class="name">divider-ribbon</div><a class="file" href="shapes/divider-ribbon.svg">shapes/divider-ribbon.svg</a></div><div class="card"><img class="shape" src="shapes/divider-vertical.svg" alt="divider-vertical shape" width="180" height="90" loading="lazy"><div class="name">divider-vertical</div><a class="file" href="shapes/divider-vertical.svg">shapes/divider-vertical.svg</a></div><div class="card"><img class="shape" src="shapes/dot-pattern.svg" alt="dot-pattern shape" width="180" height="90" loading="lazy"><div class="name">dot-pattern</div><a class="file" href="shapes/dot-pattern.svg">shapes/dot-pattern.svg</a></div><div class="card"><img class="shape" src="shapes/dots-divider.svg" alt="dots-divider shape" width="180" height="90" loading="lazy"><div class="name">dots-divider</div><a class="file" href="shapes/dots-divider.svg">shapes/dots-divider.svg</a></div><div class="card"><img class="shape" src="shapes/double-curve-divider.svg" alt="double-curve-divider shape" width="180" height="90" loading="lazy"><div class="name">double-curve-divider</div><a class="file" href="shapes/double-curve-divider.svg">shapes/double-curve-divider.svg</a></div><div class="card"><img class="shape" src="shapes/frame-logo-cloud.svg" alt="frame-logo-cloud shape" width="180" height="90" loading="lazy"><div class="name">frame-logo-cloud</div><a class="file" href="shapes/frame-logo-cloud.svg">shapes/frame-logo-cloud.svg</a></div><div class="card"><img class="shape" src="shapes/glow-blob.svg" alt="glow-blob shape" width="180" height="90" loading="lazy"><div class="name">glow-blob</div><a class="file" href="shapes/glow-blob.svg">shapes/glow-blob.svg</a></div><div class="card"><img class="shape" src="shapes/gradient-blob.svg" alt="gradient-blob shape" width="180" height="90" loading="lazy"><div class="name">gradient-blob</div><a class="file" href="shapes/gradient-blob.svg">shapes/gradient-blob.svg</a></div><div class="card"><img class="shape" src="shapes/gradient-mesh-blob.svg" alt="gradient-mesh-blob shape" width="180" height="90" loading="lazy"><div class="name">gradient-mesh-blob</div><a class="file" href="shapes/gradient-mesh-blob.svg">shapes/gradient-mesh-blob.svg</a></div><div class="card"><img class="shape" src="shapes/grid-pattern.svg" alt="grid-pattern shape" width="180" height="90" loading="lazy"><div class="name">grid-pattern</div><a class="file" href="shapes/grid-pattern.svg">shapes/grid-pattern.svg</a></div><div class="card"><img class="shape" src="shapes/line-pattern.svg" alt="line-pattern shape" width="180" height="90" loading="lazy"><div class="name">line-pattern</div><a class="file" href="shapes/line-pattern.svg">shapes/line-pattern.svg</a></div><div class="card"><img class="shape" src="shapes/liquid-blob.svg" alt="liquid-blob shape" width="180" height="90" loading="lazy"><div class="name">liquid-blob</div><a class="file" href="shapes/liquid-blob.svg">shapes/liquid-blob.svg</a></div><div class="card"><img class="shape" src="shapes/noise-pattern.svg" alt="noise-pattern shape" width="180" height="90" loading="lazy"><div class="name">noise-pattern</div><a class="file" href="shapes/noise-pattern.svg">shapes/noise-pattern.svg</a></div><div class="card"><img class="shape" src="shapes/notch-divider.svg" alt="notch-divider shape" width="180" height="90" loading="lazy"><div class="name">notch-divider</div><a class="file" href="shapes/notch-divider.svg">shapes/notch-divider.svg</a></div><div class="card"><img class="shape" src="shapes/number-badge.svg" alt="number-badge shape" width="180" height="90" loading="lazy"><div class="name">number-badge</div><a class="file" href="shapes/number-badge.svg">shapes/number-badge.svg</a></div><div class="card"><img class="shape" src="shapes/organic-blob.svg" alt="organic-blob shape" width="180" height="90" loading="lazy"><div class="name">organic-blob</div><a class="file" href="shapes/organic-blob.svg">shapes/organic-blob.svg</a></div><div class="card"><img class="shape" src="shapes/pattern-hatching.svg" alt="pattern-hatching shape" width="180" height="90" loading="lazy"><div class="name">pattern-hatching</div><a class="file" href="shapes/pattern-hatching.svg">shapes/pattern-hatching.svg</a></div><div class="card"><img class="shape" src="shapes/pill-shape.svg" alt="pill-shape shape" width="180" height="90" loading="lazy"><div class="name">pill-shape</div><a class="file" href="shapes/pill-shape.svg">shapes/pill-shape.svg</a></div><div class="card"><img class="shape" src="shapes/scallop-divider.svg" alt="scallop-divider shape" width="180" height="90" loading="lazy"><div class="name">scallop-divider</div><a class="file" href="shapes/scallop-divider.svg">shapes/scallop-divider.svg</a></div><div class="card"><img class="shape" src="shapes/soft-blob.svg" alt="soft-blob shape" width="180" height="90" loading="lazy"><div class="name">soft-blob</div><a class="file" href="shapes/soft-blob.svg">shapes/soft-blob.svg</a></div><div class="card"><img class="shape" src="shapes/step-marker.svg" alt="step-marker shape" width="180" height="90" loading="lazy"><div class="name">step-marker</div><a class="file" href="shapes/step-marker.svg">shapes/step-marker.svg</a></div><div class="card"><img class="shape" src="shapes/wave-divider.svg" alt="wave-divider shape" width="180" height="90" loading="lazy"><div class="name">wave-divider</div><a class="file" href="shapes/wave-divider.svg">shapes/wave-divider.svg</a></div><div class="card"><img class="shape" src="shapes/wave-pattern.svg" alt="wave-pattern shape" width="180" height="90" loading="lazy"><div class="name">wave-pattern</div><a class="file" href="shapes/wave-pattern.svg">shapes/wave-pattern.svg</a></div><div class="card"><img class="shape" src="shapes/zigzag-divider.svg" alt="zigzag-divider shape" width="180" height="90" loading="lazy"><div class="name">zigzag-divider</div><a class="file" href="shapes/zigzag-divider.svg">shapes/zigzag-divider.svg</a></div>
   </div>
 </section>
 
-<section>
-  <h2>Animated icon patterns</h2>
-  <p>Exact CSS timings in <code>animated/</code>. Each demo runs at 24&times;24 with documented duration, easing and keyframes.</p>
-  <div class="row">
-    <div class="panel anim"><svg viewBox="0 0 24 24" width="44" height="44" style="animation:ik-spin 1s linear infinite" fill="none" stroke="#1e1b18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 4v16"/></svg><div class="name">Spin &bull; 1s linear infinite &rarr; animated/spin.html</div></div>
-    <div class="panel anim"><svg viewBox="0 0 24 24" width="44" height="44" style="animation:ik-pulse 2s ease-in-out infinite" fill="none" stroke="#1e1b18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/></svg><div class="name">Pulse &bull; 2s ease-in-out infinite &rarr; animated/pulse.html</div></div>
-    <div class="panel anim"><svg viewBox="0 0 24 24" width="44" height="44" style="animation:ik-check 0.6s ease-out forwards" fill="none" stroke="#1e1b18" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="30" stroke-dashoffset="30"><path d="M5 13l4 4 8-8"/></svg><div class="name">Check draw &bull; 0.6s ease-out &rarr; animated/check-draw.html</div></div>
-    <div class="panel anim"><svg viewBox="0 0 24 24" width="44" height="44" style="animation:ik-bounce 1s ease-in-out infinite" fill="none" stroke="#1e1b18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg><div class="name">Bounce &bull; 1s ease-in-out infinite &rarr; animated/bounce.html</div></div>
+<section id="animated">
+  <h2>Animated icon patterns (15 demos with exact timings)</h2>
+  <p>Live previews below use the same keyframes as the standalone demos in <code>animated/</code>. All motion stops under <code>prefers-reduced-motion</code> on the demo pages.</p>
+  <div class="cards">
+    <div class="card"><div class="anim"><svg viewBox="0 0 24 24" width="44" height="44" style="animation:ik-bounce 1s ease-in-out infinite" fill="none" stroke="#1e1b18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M8 8l4-4 4 4"/></svg></div><div class="name">Bounce</div><div class="timing">1s ease-in-out infinite - translateY -6px</div><a class="file" href="animated/bounce.html">animated/bounce.html</a></div><div class="card"><div class="anim"><svg viewBox="0 0 24 24" width="44" height="44" style="animation:ik-draw 0.6s ease-out 1 forwards" fill="none" stroke="#1e1b18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4 8-8" stroke-dasharray="30"/></svg></div><div class="name">Check draw</div><div class="timing">0.6s ease-out 1 forwards - stroke-dashoffset draw</div><a class="file" href="animated/check-draw.html">animated/check-draw.html</a></div><div class="card"><div class="anim"><svg viewBox="0 0 24 24" width="44" height="44" style="animation:ik-drawc 1.2s ease-out 1 forwards" fill="none" stroke="#1e1b18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke-dasharray="57"/></svg></div><div class="name">Dash draw</div><div class="timing">1.2s ease-out 1 forwards - circle perimeter 63px</div><a class="file" href="animated/dash-draw.html">animated/dash-draw.html</a></div><div class="card"><div class="anim"><svg viewBox="0 0 24 24" width="44" height="44" style="animation:ik-flip 0.8s ease-in-out infinite" fill="none" stroke="#1e1b18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/></svg></div><div class="name">Flip</div><div class="timing">0.8s ease-in-out infinite - rotateY</div><a class="file" href="animated/flip.html">animated/flip.html</a></div><div class="card"><div class="anim"><svg viewBox="0 0 24 24" width="44" height="44" style="animation:ik-float 3s ease-in-out infinite" fill="none" stroke="#1e1b18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 10l7-7 7 7"/></svg></div><div class="name">Float</div><div class="timing">3s ease-in-out infinite - translateY -8px</div><a class="file" href="animated/float.html">animated/float.html</a></div><div class="card"><div class="anim"><svg viewBox="0 0 24 24" width="44" height="44" style="animation:ik-glow 2s ease-in-out infinite" fill="none" stroke="#1e1b18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg></div><div class="name">Glow pulse</div><div class="timing">2s ease-in-out infinite - drop-shadow 6px to 14px</div><a class="file" href="animated/glow-pulse.html">animated/glow-pulse.html</a></div><div class="card"><div class="anim"><svg viewBox="0 0 24 24" width="44" height="44" style="animation:ik-beat 1.2s ease-in-out infinite" fill="none" stroke="#1e1b18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.35-7-9.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 7 3.5C19 15.65 12 20 12 20Z"/></svg></div><div class="name">Heart beat</div><div class="timing">1.2s ease-in-out infinite - scale 1 to 1.12</div><a class="file" href="animated/heart-beat.html">animated/heart-beat.html</a></div><div class="card"><div class="anim"><svg viewBox="0 0 24 24" width="44" height="44" style="animation:ik-pulse 2s ease-in-out infinite" fill="none" stroke="#1e1b18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/></svg></div><div class="name">Pulse</div><div class="timing">2s ease-in-out infinite - opacity 1 to 0.4</div><a class="file" href="animated/pulse.html">animated/pulse.html</a></div><div class="card"><div class="anim"><span class="rip"><i></i><i></i><i></i><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#1e1b18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/></svg></span></div><div class="name">Ripple</div><div class="timing">1.5s ease-out infinite - 3 rings staggered 0.2s</div><a class="file" href="animated/ripple.html">animated/ripple.html</a></div><div class="card"><div class="anim"><button class="pressbtn" aria-label="Press demo"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#1e1b18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 12h6"/></svg></button></div><div class="name">Scale press</div><div class="timing">0.1s ease-in forwards - scale 1 to 0.92 on press</div><a class="file" href="animated/scale-press.html">animated/scale-press.html</a></div><div class="card"><div class="anim"><svg viewBox="0 0 24 24" width="44" height="44" style="animation:ik-shake 0.4s ease-in-out infinite" fill="none" stroke="#1e1b18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><circle cx="12" cy="18" r="1"/></svg></div><div class="name">Shake</div><div class="timing">0.4s ease-in-out infinite - translateX +/-6px</div><a class="file" href="animated/shake.html">animated/shake.html</a></div><div class="card"><div class="anim"><svg viewBox="0 0 24 24" width="44" height="44" style="animation:ik-spin 1s linear infinite" fill="none" stroke="#1e1b18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 4v16"/></svg></div><div class="name">Spin</div><div class="timing">1s linear infinite - rotate 0 to 360deg</div><a class="file" href="animated/spin.html">animated/spin.html</a></div><div class="card"><div class="anim"><svg viewBox="0 0 24 24" width="44" height="44" style="animation:ik-spinrev 2s linear infinite alternate" fill="none" stroke="#1e1b18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg></div><div class="name">Spin reverse</div><div class="timing">2s linear infinite alternate - rotate forward then back</div><a class="file" href="animated/spin-reverse.html">animated/spin-reverse.html</a></div><div class="card"><div class="anim"><label class="togglewrap"><input type="checkbox" aria-label="Toggle demo"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#1e1b18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="8" rx="4"/><circle cx="9" cy="12" r="2"/></svg></label></div><div class="name">Toggle</div><div class="timing">0.3s ease-out - translateX 14px on :checked</div><a class="file" href="animated/toggle.html">animated/toggle.html</a></div><div class="card"><div class="anim"><svg viewBox="0 0 24 24" width="44" height="44" style="animation:ik-wiggle 0.5s ease-in-out infinite" fill="none" stroke="#1e1b18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12c2-4 4-4 6 0s4 4 6 0 4-4 4 0"/></svg></div><div class="name">Wiggle</div><div class="timing">0.5s ease-in-out infinite - rotate +/-8deg</div><a class="file" href="animated/wiggle.html">animated/wiggle.html</a></div>
   </div>
 </section>
 
-<section>
-  <h2>Style quick reference</h2>
-  <table style="width:100%;border-collapse:collapse;font-size:12px;margin-top:8px">
-    <tr><th style="text-align:left;border-bottom:1px solid #e7e2d8;padding:6px">Rule</th><th style="text-align:left;border-bottom:1px solid #e7e2d8;padding:6px">Value</th><th style="text-align:left;border-bottom:1px solid #e7e2d8;padding:6px">Source</th></tr>
-    <tr><td style="padding:6px">Base grid</td><td style="padding:6px">24&times;24 viewBox</td><td style="padding:6px">icons-and-shapes-rules.md (48% of inline SVGs)</td></tr>
-    <tr><td style="padding:6px">Stroke width</td><td style="padding:6px">2px (24px); 1.5px min at 390px phone width</td><td style="padding:6px">measured across references</td></tr>
-    <tr><td style="padding:6px">Caps / joins</td><td style="padding:6px">round / round</td><td style="padding:6px">icons-and-shapes-rules.md</td></tr>
-    <tr><td style="padding:6px">Color</td><td style="padding:6px">currentColor for themeability</td><td style="padding:6px">25/58 sites</td></tr>
-    <tr><td style="padding:6px">Icon&ndash;text gap</td><td style="padding:6px">8&ndash;12px</td><td style="padding:6px">icons-and-shapes-rules.md</td></tr>
-    <tr><td style="padding:6px">Hit target</td><td style="padding:6px">44&times;44px min at 390px</td><td style="padding:6px">iPhone checklist</td></tr>
+<section id="reference">
+  <h2>Style quick reference (measured from reference sites)</h2>
+  <table class="ref">
+    <tr><th>Rule</th><th>Value</th><th>Measured source</th></tr>
+    <tr><td>Base grid</td><td>24x24 viewBox</td><td>673 of 1,563 inline SVGs (43%); 673 of 1,196 with an explicit viewBox (56%) in 92 saved FINDINGS.json captures</td></tr>
+    <tr><td>Rendered icon sizes</td><td>16x16, 14x14, 18x18, 24x24, 20x20</td><td>16x16 219, 14x14 193, 18x18 129, 24x24 127, 20x20 117 visible SVGs across 19 live pages at 1440x900</td></tr>
+    <tr><td>Stroke width</td><td>2 is most common; 1.5 remains legible at 390px</td><td>279 of 907 stroke-width declarations are 2; 1.6 136, 1.5 86, 3 59, 1.8 53, 2.4 43</td></tr>
+    <tr><td>Caps / joins</td><td>round / round</td><td>296 stroke-linecap="round" vs 2 butt; 242 stroke-linejoin="round" in saved live captures</td></tr>
+    <tr><td>Color</td><td>currentColor for themeability; 1-2 colors per icon</td><td>57 of 92 captures use currentColor (844 occurrences); all 149 kit icons pass this check</td></tr>
+    <tr><td>Delivery</td><td>inline SVG first; img SVG and symbol/use next; icon fonts rare</td><td>inline SVG 72 of 92 sites; img SVG 6 of 92; symbol/use 16 of 92; icon library 3 of 92 (phosphor, remixicon, lucide)</td></tr>
+    <tr><td>Icon-next-to-text</td><td>icon box = font-size; gap 4-8px</td><td>146 live icon+text pairs: median icon/font ratio 1.04 (36 pairs at 1.0); explicit gaps 8px 32, 6px 25, 4px 23</td></tr>
+    <tr><td>Pills and badges</td><td>radius 999px; 28-54px tall</td><td>202 radius-999 declarations in 35 of 54 saved stylesheets; live pills 28px (Anthropic), 32px (Linear, Notion), 54px (Meridian, Quadra)</td></tr>
+    <tr><td>Motion</td><td>hover lift -2px; scale 1.04-1.06; press 0.96; arrow nudge 4px</td><td>hover translateY -2px 47 hits; hover scale 1.05 14, 1.04 12, 1.06 9; press scale(.96) 3; arrow translateX(4px) 11 hits; 4px on 11</td></tr>
+    <tr><td>Hit target</td><td>44x44px minimum on phone</td><td>min-height:44px in 17 saved stylesheets; height:44px in 21</td></tr>
   </table>
+  <div class="caveat">All figures above are reproducible from <code>work/_iconshapes/aggregate.json</code>, <code>corpus_stats.json</code>, <code>css_metrics.json</code> and <code>live_measurements_summary.json</code>. The full rules and technique catalogue live in <code>library/playbooks/icons-and-shapes-rules.md</code>.</div>
 </section>
-
+</div>
 <script>
   const cards = Array.from(document.querySelectorAll('#grid .item'));
+  const data = [];
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const tmpl = (name) => `
     <div class="item">
       <img src="icons/${name}.svg" alt="${name}" width="40" height="40">
@@ -125,17 +147,19 @@
       <div class="name">${name}</div>
       <div class="snippet">&lt;img src="icons/${name}.svg" width="24" height="24" alt=""&gt;</div>
     </div>`;
-  const data = [];
-  fetch('icon-list.json').then(r=>r.json()).then(names=>{
-    data.push(...names);
-    render(data);
-  });
-  function render(list){
+  function render(list) {
     document.getElementById('grid').innerHTML = list.map(tmpl).join('');
   }
-  document.getElementById('q').addEventListener('input',(e)=>{
-    const v=e.target.value.toLowerCase();
-    render(data.filter(n=>n.includes(v)));
+  fetch('icon-list.json').then(r => r.json()).then(names => {
+    data.push(...names);
+    render(data);
+  }).catch(() => {
+    document.getElementById('grid').innerHTML = '<p>Could not load icon-list.json</p>';
+  });
+  document.getElementById('q').addEventListener('input', (e) => {
+    const v = e.target.value.toLowerCase();
+    render(data.filter(n => n.includes(v)));
   });
 </script>
+</body>
 </html>
